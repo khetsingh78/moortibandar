@@ -6,24 +6,36 @@
  <!-- Offcanvas Menu Begin -->
  <div class="offcanvas-menu-overlay"></div>
  <div class="offcanvas-menu-wrapper">
-     <div class="offcanvas__close">+</div>
+     
+
      <ul class="offcanvas__widget">
          <li><span class="icon_search search-switch"></span></li>
-         <li><a href="#"><span class="icon_heart_alt"></span>
-                 <div class="tip">2</div>
+         <li><a href="{{ route('wishlist.index') }}"><span class="icon_heart_alt"></span>
+                 <div class="tip wishlist">
+                     {{ Cart::session('wishlist')->getTotalQuantity() ?? '' }}</div>
              </a></li>
-         <li><a href="#"><span class="icon_bag_alt"></span>
-                 <div class="tip">2</div>
+         <li><a href="{{ route('cart.index') }}"><span class="icon_bag_alt"></span>
+                 <div class="tip cart cart_count">{{ Cart::session('cart')->getTotalQuantity() ?? '' }}
+                 </div>
              </a></li>
      </ul>
+     <div class="offcanvas__close">+</div>
      <div class="offcanvas__logo">
          <a href="{{ route('home') }}"><img src="{{ URL::asset('/img/logo.png') }}" alt="Moorti Jeevan"></a>
      </div>
      <div id="mobile-menu-wrap"></div>
-     <div class="offcanvas__auth">
-         <a href="#">Login</a>
-         <a href="#">Register</a>
+
+     <div class="header__right__auth">
+         @if (Auth::user())
+             <a href="{{ route('user.profile') }}">My Account</a>
+             <a href="{{ route('logout') }}">Logut</a>
+         @else
+             <a href="{{ route('login') }}">Login</a>
+             <a href="{{ route('register') }}">Register</a>
+         @endif
      </div>
+
+ </div>
  </div>
  <!-- Offcanvas Menu End -->
 
@@ -33,7 +45,8 @@
          <div class="row">
              <div class="col-xl-3 col-lg-2">
                  <div class="header__logo">
-                     <a href="{{ route('home') }}"><img src="{{ URL::asset('/img/logo.png') }}" alt="Moorti Jeevan" width="50" height="50"></a>
+                     <a href="{{ route('home') }}"><img src="{{ URL::asset('/img/logo.png') }}" alt="Moorti Jeevan"
+                             width="50" height="50"></a>
                  </div>
              </div>
              <div class="col-xl-6 col-lg-7">
@@ -131,7 +144,7 @@
      .header {
          position: sticky;
          top: 0;
-         z-index: 999;
+         z-index: 0;
      }
 
      .header__menu ul li {
@@ -144,9 +157,9 @@
          left: 0;
          min-width: 220px;
          background: #fff;
-         border: 1px solid rgba(17,17,17,0.08);
+         border: 1px solid rgba(17, 17, 17, 0.08);
          border-radius: 14px;
-         box-shadow: 0 18px 35px rgba(17,17,17,0.08);
+         box-shadow: 0 18px 35px rgba(17, 17, 17, 0.08);
          padding: 10px;
          list-style: none;
          opacity: 0;
@@ -157,8 +170,8 @@
          z-index: 1000;
      }
 
-     .header__menu ul li:hover > .dropdown,
-     .header__menu ul li:focus-within > .dropdown {
+     .header__menu ul li:hover>.dropdown,
+     .header__menu ul li:focus-within>.dropdown {
          opacity: 1;
          visibility: visible;
          transform: translateY(0);
